@@ -6,11 +6,10 @@ import org.example.petFirst.model.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.KeyFactory;
-import java.security.PrivateKey;
-import java.security.PublicKey;
+import java.security.*;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
@@ -62,7 +61,25 @@ public class JwtService {
                 .signWith(privateKey, Jwts.SIG.RS256)
                 .compact();
     }
+    public String hashToken(String token) {
+        try {
+            byte[] hash = MessageDigest.getInstance("SHA-256")
+                    .digest(token.getBytes(StandardCharsets.UTF_8));
 
+            return Base64.getEncoder().encodeToString(hash);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 недоступен", e);
+        }
+    }
+    public boolean validateTokenHash(String requestToken, String databaseToken){
+        if (requestToken == null || databaseToken == null) {
+            return false;
+        }
+       return MessageDigest.isEqual(
+               hashToken(requestToken).getBytes(StandardCharsets.UTF_8),
+               databaseToken.getBytes(StandardCharsets.UTF_8)
+        );
+    }
     private static PrivateKey readPrivateKey(Path path) throws Exception {
         String pem = Files.readString(path).replaceAll("-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\\s", "");
         return KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(Base64.getDecoder().decode(pem)));
