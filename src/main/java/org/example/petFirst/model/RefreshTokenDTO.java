@@ -1,8 +1,10 @@
 package org.example.petFirst.model;
 
 import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class RefreshTokenDTO {
-private String refreshToken;
+    @NotBlank
+    private String refreshToken;
 }

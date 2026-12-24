@@ -1,9 +1,12 @@
 package org.example.petFirst.model;
 
 import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class LoginDTO {
-private String login;
-private String password;
+    @NotBlank
+    private String login;
+    @NotBlank
+    private String password;
 }
