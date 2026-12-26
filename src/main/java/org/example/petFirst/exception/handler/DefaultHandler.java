@@ -1,6 +1,6 @@
 package org.example.petFirst.exception.handler;
 
-import org.example.petFirst.exception.UserNotFound;
+import org.example.petFirst.exception.RegistrationException;
 import org.example.petFirst.exception.AuthenticationFailed;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,9 +13,8 @@ public class DefaultHandler {
     public ResponseEntity<String> handleAuthenticationFailed(AuthenticationFailed exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(exception.getMessage());
     }
-
-    @ExceptionHandler(UserNotFound.class)
-    public ResponseEntity<String> handleUserNotFoundException(UserNotFound userNotFound) {
-        return ResponseEntity.status(404).body(userNotFound.getMessage());
+    @ExceptionHandler(RegistrationException.class)
+    public ResponseEntity<String> handleRegistrationFailed(RegistrationException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.getMessage());
     }
 }

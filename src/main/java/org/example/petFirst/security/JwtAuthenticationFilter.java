@@ -35,7 +35,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             chain.doFilter(request, response);
             return;
         }
-        Claims claims = null;
+        Claims claims;
         try {
             claims = jwtService.parse(token);
         } catch (RuntimeException e) {

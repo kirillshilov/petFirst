@@ -2,6 +2,7 @@ package org.example.petFirst.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import org.example.petFirst.exception.AuthenticationFailed;
 import org.example.petFirst.model.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -47,8 +48,13 @@ public class JwtService {
     }
 
     public Claims parse(String token) {
-        return Jwts.parser().verifyWith(publicKey).build().parseSignedClaims(token).getPayload();
-    }
+        try {
+            return Jwts.parser().verifyWith(publicKey).build().parseSignedClaims(token).getPayload();
+        }
+        catch (Exception e){
+           throw new AuthenticationFailed(e.getMessage());
+        }
+        }
 
     private String createToken(User user, String type, long lifetimeSeconds) {
         Date now = new Date();
@@ -71,7 +77,7 @@ public class JwtService {
             throw new IllegalStateException("SHA-256 недоступен", e);
         }
     }
-    public boolean validateTokenHash(String requestToken, String databaseToken){
+    public boolean validateRefreshTokenHash(String requestToken, String databaseToken){
         if (requestToken == null || databaseToken == null) {
             return false;
         }
