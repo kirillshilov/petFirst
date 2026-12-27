@@ -1,5 +1,6 @@
 package org.example.petFirst.exception.handler;
 
+import org.example.petFirst.exception.DefaultException;
 import org.example.petFirst.exception.RegistrationException;
 import org.example.petFirst.exception.AuthenticationFailed;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,10 @@ public class DefaultHandler {
     }
     @ExceptionHandler(RegistrationException.class)
     public ResponseEntity<String> handleRegistrationFailed(RegistrationException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.getMessage());
+    }
+    @ExceptionHandler(DefaultException.class)
+    public ResponseEntity<String> handleDefaultFailed(DefaultException exception) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception.getMessage());
     }
 }

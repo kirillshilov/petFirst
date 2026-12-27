@@ -3,18 +3,20 @@ package org.example.petFirst.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.Set;
 
-@Entity
 @NoArgsConstructor
 @Data
+@Entity
+@Table(name = "users")
 public class User {
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String login;
-    private String name;
-    private String passwordHash;
-    private String refreshToken;
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private String id;
+    private String username;
+    private String password;
     @Enumerated(EnumType.STRING)
     private Role role;
+    @OneToMany(mappedBy = "user")
+    private Set <Order> order;
 }

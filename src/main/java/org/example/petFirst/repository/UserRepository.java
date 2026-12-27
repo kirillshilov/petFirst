@@ -10,12 +10,12 @@ import jakarta.persistence.LockModeType;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<User,Long > {
-    User findUserByLogin(String login);
+public interface UserRepository extends JpaRepository<User,String > {
+    User findUserByUsername(String login);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select u from User u where u.id = :id")
-    Optional<User> findByIdForUpdate(@Param("id") Long id);
+    @Query("select u from User u where u.id LIKE :id")
+    Optional<User> findByIdForUpdate(@Param("id") String id);
 
-    User findUserById(Long id);
+    User findUserById(String id);
 }

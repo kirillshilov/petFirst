@@ -5,8 +5,9 @@ import org.example.petFirst.model.*;
 
 
 public interface AuthService {
-    Tokens login(LoginDTO loginDTO);
-    Tokens refresh(RefreshTokenDTO refreshToken);
+    Token login(LoginDTO loginDTO);
 
-    RegUserResponseDTO registration(@Valid RegistrationDTO registrationDTO);
+    ResponseIdDTO registration(@Valid RegistrationDTO registrationDTO);
+
+    UserDTO me();
 }
